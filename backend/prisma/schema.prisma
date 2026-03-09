@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Store {
+  id        String   @id @default(uuid())
+  name      String
+  url       String
+  logoUrl   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  offers    Offer[]
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  parentId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent    Category?  @relation("CategoryRelation", fields: [parentId], references: [id])
+  children  Category[] @relation("CategoryRelation")
+  products  Product[]
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+
+  offers      Offer[]
+}
+
+model Offer {
+  id         String   @id @default(uuid())
+  price      Float
+  oldPrice   Float?
+  inStock    Boolean  @default(true)
+  url        String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id])
+
+  storeId    String
+  store      Store    @relation(fields: [storeId], references: [id])
+
+  @@unique([productId, storeId])
+}

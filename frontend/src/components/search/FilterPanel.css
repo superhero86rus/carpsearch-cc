@@ -1,0 +1,80 @@
+.filter-panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.filter-panel__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 20px;
+}
+
+.filter-panel__section {
+  margin-bottom: 24px;
+}
+
+.filter-panel__subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 12px;
+}
+
+.filter-panel__price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-panel__price-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e8;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.filter-panel__price-input:focus {
+  outline: none;
+  border-color: #4a90d9;
+}
+
+.filter-panel__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.filter-panel__checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: #4a90d9;
+}
+
+.filter-panel__stores {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-panel__reset {
+  width: 100%;
+  padding: 10px;
+  background: #f5f5f8;
+  border: none;
+  border-radius: 8px;
+  color: #606080;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.filter-panel__reset:hover {
+  background: #e8e8f0;
+}
